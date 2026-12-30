@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 20th Birthday, My Stargirl!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #FF85BD;
+      --raspberry: #C83E7B;
+      --baby-pink: #FFE4EE;
+      --baby-pink-deep: #FFD0E2;
+      --mint: #8CD8C9;
+      --orange: #FF7A00;
+      --yellow: #FDDA25;
+      --lime: #CBE88B;
+      --ink: #3B1628;
+      --soft-ink: #6C3850;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(253,218,37,.28), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(140,216,201,.38), transparent 35%),
+        linear-gradient(160deg, var(--baby-pink), #FFF3F8 50%, var(--baby-pink-deep));
+    }
+    .container { max-width: 1100px; margin: auto; padding: 28px 24px 70px; position: relative; z-index: 2; }
+    .music-bar {
+      position: sticky; top: 12px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; margin-bottom: 28px;
+      border: 1px solid rgba(200,62,123,.18); border-radius: 999px;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(136,48,91,.10);
+    }
+    .music-meta { font-weight: 700; color: var(--raspberry); }
+    .btn, .upload-mini {
+      border: 0; border-radius: 999px; cursor: pointer; font: inherit;
+      font-size: .82rem; font-weight: 800; padding: 9px 14px;
+      background: linear-gradient(135deg, var(--raspberry), #EA7A58); color: white;
+      box-shadow: 0 6px 16px rgba(200,62,123,.18);
+    }
+    .upload-mini { display: inline-block; background: var(--yellow); color: var(--ink); }
+    input[type="file"] { display: none; }
+    .hero {
+      text-align: center; padding: 44px 24px; margin-bottom: 42px;
+      border: 2px solid rgba(255,133,189,.55); border-radius: 32px;
+      background: rgba(255,255,255,.91);
+      box-shadow: 0 20px 52px rgba(136,48,91,.14);
+    }
+    .pills { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .pill { padding:6px 12px; border-radius:999px; font-size:.78rem; font-weight:800; }
+    .pill:nth-child(1) { background:var(--pink); color:white; }
+    .pill:nth-child(2) { background:var(--mint); }
+    .pill:nth-child(3) { background:var(--yellow); }
+    .pill:nth-child(4) { background:var(--lime); }
+    h1 {
+      margin: 0 0 12px; font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1;
+      color: var(--raspberry);
+    }
+    .hero-sub { color: var(--soft-ink); font-size: 1.08rem; }
+    section { margin-bottom: 48px; }
+    .section-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .section-title {
+      margin: 0; color: var(--raspberry); font-family:"Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem,4vw,2.8rem);
+    }
+    .section-title::after {
+      content:""; display:block; width:58px; height:3px; margin-top:8px;
+      border-radius:999px; background:linear-gradient(90deg,var(--pink),var(--yellow));
+    }
+    .section-badge { background:var(--orange); color:white; border-radius:999px; padding:6px 13px; font-size:.8rem; font-weight:800; }
+    .letter-card {
+      border: 2px solid rgba(234,122,88,.30); border-top: 8px solid var(--raspberry);
+      border-radius:28px; padding:clamp(24px,5vw,48px);
+      background:rgba(255,255,255,.94); box-shadow:0 20px 52px rgba(136,48,91,.12);
+      font-size:1.04rem; line-height:1.85; white-space:pre-line;
+    }
+    .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; }
+    .media-slot {
+      min-height:250px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
+      border:2px dashed var(--pink); border-radius:22px; background:white;
+      box-shadow:0 10px 28px rgba(136,48,91,.10);
+    }
+    .media-preview {
+      min-height:195px; flex:1; display:flex; align-items:center; justify-content:center;
+      padding:12px; text-align:center;
+      background:radial-gradient(circle at 20% 20%,rgba(253,218,37,.22),transparent 38%),linear-gradient(135deg,#FFF0F6,#DDF6F1);
+    }
+    .media-preview img, .media-preview video { width:100%; height:215px; display:block; object-fit:cover; border-radius:12px; }
+    .slot-placeholder { color:var(--soft-ink); font-size:.9rem; }
+    .slot-placeholder strong { display:block; color:var(--raspberry); margin-bottom:4px; }
+    .slot-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid rgba(200,62,123,.12); background:#FFF8FB; }
+    .slot-label { color:var(--raspberry); font-size:.78rem; font-weight:800; }
+    .stargirl-card {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); align-items:center; gap:28px;
+      border:2px solid var(--mint); border-radius:32px; padding:clamp(24px,5vw,44px);
+      background:linear-gradient(145deg,#FFF5F9,#FFF 55%,#EBF9F6);
+      box-shadow:0 20px 52px rgba(136,48,91,.12);
+    }
+    .stargirl-frame {
+      min-height:330px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      overflow:hidden; padding:16px; border:3px dashed var(--raspberry); border-radius:24px;
+      background:rgba(255,228,238,.55); text-align:center;
+    }
+    .stargirl-frame img, .stargirl-frame video { width:100%; max-height:390px; object-fit:cover; border-radius:18px; }
+    .stargirl-caption { margin:0 0 14px; color:var(--raspberry); font-family:"Cormorant Garamond",Georgia,serif; font-size:2.2rem; font-style:italic; }
+    blockquote { margin:0 0 14px; padding-left:18px; border-left:4px solid var(--orange); font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(1.3rem,2.4vw,1.7rem); line-height:1.55; }
+    .quote-credit { color:var(--soft-ink); font-weight:800; }
+    footer { text-align:center; color:var(--soft-ink); border-top:1px solid rgba(200,62,123,.18); padding-top:20px; }
+    .floating-flower { position:fixed; z-index:1; pointer-events:none; opacity:.32; animation:floatFlower var(--duration) linear infinite; }
+    @keyframes floatFlower { from { transform:translateY(110vh) rotate(0); } to { transform:translateY(-120px) rotate(360deg); } }
+    @media(max-width:600px) {
+      .container { padding:16px 14px 48px; }
+      .music-bar { top:8px; border-radius:22px; flex-wrap:wrap; }
+      .hero { border-radius:26px; padding:34px 18px; }
+      .stargirl-frame { min-height:270px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="flowers" aria-hidden="true"></div>
+  <main class="container">
+    <div class="music-bar">
+      <span class="music-meta" id="trackName">🎵 Aqyila - Bloom (Lyrics)</span>
+      <div>
+        <button class="btn" id="toggleMusic" type="button">Play Music</button>
+        <label class="upload-mini">Choose Audio<input type="file" id="musicInput" accept="audio/*"></label>
+      </div>
+      <audio id="bgAudio" loop preload="metadata"><source src="./assets/audio/bloom.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <header class="hero">
+      <div class="pills">
+        <span class="pill">20th Birthday</span>
+        <span class="pill">Beach Glass Vibes</span>
+        <span class="pill">Golden Hour</span>
+        <span class="pill">Fresh Blooms</span>
+      </div>
+      <h1>Happy 20th Birthday</h1>
+      <p class="hero-sub">Love, love, love you so much!</p>
+    </header>
+
+    <section id="letter">
+      <div class="section-header"><h2 class="section-title">A Letter For You</h2><span class="section-badge">Chapter 20</span></div>
+      <article class="letter-card">HAPPY 20TH BIRTHDAY TO MY FAVOURITE HUMAN BEINGGGG!!! 😭❤️🎂🥳
+
+My darling, my bestieee 😝😝😝 HAPPY BIRTHDAYYYYY! 🥹❤️❤️❤️
+
+First of all, CAN WE TALK ABOUT THE FACT THAT YOU ARE ACTUALLY 20????? LIKE TWENTYYYYY!!! 😭😭 I know how excited you’ve been about this birthday hahaha 😝😝😝 Seeing you this excited makes me just as excited. I wish you could see how happy I am that you get to experience this day and that I get to witness another year of your beautiful existence.
+
+I genuinely don’t think words will ever be enough to explain how much I love you. And I mean that in the most insane, out-of-this-world kind of way. YOU ARE SO LOVED. By me especially. I love you more than life itself and I don’t think I’ll ever be able to put the extent of that love into words.
+
+You have become such a huge part of my life that sometimes I genuinely cannot imagine what my life would look like without you in it. Life is genuinely so much more worth living because you’re in it. Everything feels a little more beautiful knowing I have you.
+
+I hope you know that I would do absolutely anything for you. I want to see you win, I want to see you happy, I want to see you experience the kind of love that doesn’t leave you questioning yourself, I want to see you living comfortably, travelling the world, buying whatever your heart desires, and becoming everything you’ve ever dreamed of becoming — my wakili 😝😝👩‍🎓.
+
+This friendship means more to me than I could ever explain. I genuinely pray that we get to outlive this friendship together. I want us to be those old women who are still disturbing each other, laughing at things nobody else understands, gossiping, travelling, showing up for each other, and reminding each other of how far we’ve come.
+
+I want us to experience so many chapters of life together. I want to see you become the woman you’ve always talked about becoming, and I want you to see me become everything I dream of too. I want a lifetime of memories with you — in our twenties, thirties, forties, fifties and beyond.
+
+PLEASE KINDLY 🧎🏽‍♀️ I NEED YOU AROUND FOR A VERY LONG TIME. 😭❤️
+
+And one thing I will never take for granted is the way you love and care for my family. That is something I notice, appreciate and hold very deeply in my heart. The fact that you extend your love beyond just me and genuinely care about the people I love means so much to me.
+
+WELCOME TO YOUR TWENTIES, BABYYYYY!!! 🥂
+
+I know turning 20 feels like such a big deal, but I want you to remember that you don’t have to have everything figured out. You don’t need to have your entire life planned. You’re allowed to grow, make mistakes, change your mind, learn, explore and become. Please give yourself the grace to experience life without putting so much pressure on yourself.
+
+But if there is one thing I want you to carry into this new decade, it’s the knowledge that YOU ARE GOING TO DO AMAZING THINGS. I speak so much life into your twenties. May this be the decade where everything you’ve been praying for starts finding its way to you. May you experience financial freedom, genuine happiness, beautiful opportunities, good health, meaningful relationships, peace of mind and a love that makes you feel loved to the fullest.
+
+GIRL, I AM WAITING FOR THAT FIRST MILLIONNNNN!!! 😭💸 Because I genuinely believe we’re going to touch our first million and so much more. I see prosperity in us — we are hustlers babyyyy 😩😩😩. I see us being successful and independent and I know one day we’ll live the life we always talk about. ❤️
+
+I hope 20 treats you SO WELL. And on the days when life doesn’t feel so beautiful, I hope you remember that you have me. You don’t have to carry everything alone. You have someone who will listen to the same story a hundred times, celebrate your smallest wins as though you’ve conquered the world, defend you, pray for you, stand beside you and love you through every season.
+
+I honestly don’t know what I did to deserve a friendship like this, but I am so grateful that life brought you to me. If I could choose my person in every lifetime, I would still choose YOU 🥹💕 Every single time.
+
+I hope we find each other in every lifetime because one lifetime with you honestly doesn’t feel like enough. Thank you for being my best friend, my safe space, my happiness, my partner in all the madness and one of the biggest blessings in my life.
+
+Sometimes I look at you and think, “Damn bitch!!! Wow, I really love this girl like crazy.” I hope today you feel even a fraction of the love you give to everyone around you. I hope you feel celebrated, appreciated, beautiful and incredibly special — because YOU ARE.
+
+HAPPY 20TH BIRTHDAY AGAIN MY LOVE!!! 🥹❤️
+
+Here’s to more life, more money, more laughter, more adventures, more answered prayers, more beautiful memories and many, MANY more birthdays together.
+
+I LOVE YOU BEYOND WORDS. I LOVE YOU MORE THAN I COULD EVER EXPLAIN.
+
+Please never forget that you have a person in me. I LOVE YOUUUUUUU SOOOOO MUCHHHHH!!! ❤️❤️❤️❤️
+
+I’ll forever make sacrifices and go out of my way because giving you a birthday you’ll always remember means so much to me. The truth is you’re always one of the first people that comes to mind in almost everything I do. Anytime I wake up and I’m feeling lazy, even going to work, you’re my motivation.
+
+I constantly think of ways to make you happy and give you beautiful experiences. I hope you feel every bit of love that has gone into your birthday. You deserve it, my girl. Always. ❤️🥹</article>
+    </section>
+
+    <section id="memories">
+      <div class="section-header"><h2 class="section-title">10 Memories (Photos &amp; Videos)</h2><span class="section-badge">Slots 01 – 10</span></div>
+      <div class="media-grid" id="mediaGrid"></div>
+    </section>
+
+    <section id="stargirl">
+      <div class="section-header"><h2 class="section-title">Finale</h2><span class="section-badge">Make a Wish</span></div>
+      <div class="stargirl-card">
+        <div class="stargirl-frame" id="stargirlFrame">
+          <span>My Stargirl</span>
+          <label class="upload-mini" style="margin-top:14px">Add Media<input type="file" id="stargirlInput" accept="image/*,video/*"></label>
+        </div>
+        <div>
+          <p class="stargirl-caption">my stargirl</p>
+          <blockquote>“I would move heaven and earth for you, not because I have to, but because loving you has made your happiness feel as important to me as my own. There is no length I wouldn't go, no sacrifice too great, and no distance too far if it meant seeing you smile.”</blockquote>
+          <p class="quote-credit">~ Inspired by The Great Gatsby ~ ❤️ ✨</p>
+        </div>
+      </div>
+    </section>
+    <footer>Made with love, flowers, and Pantone energy for your 20th.</footer>
+  </main>
+
+  <script>
+    const flowers = document.getElementById("flowers");
+    for (let i = 0; i < 18; i++) {
+      const flower = document.createElement("span");
+      flower.className = "floating-flower";
+      flower.textContent = ["🌸","🌺","🌼","🌷"][i % 4];
+      flower.style.left = `${Math.random() * 96}%`;
+      flower.style.fontSize = `${24 + Math.random() * 38}px`;
+      flower.style.setProperty("--duration", `${10 + Math.random() * 12}s`);
+      flower.style.animationDelay = `${-Math.random() * 20}s`;
+      flowers.appendChild(flower);
+    }
+
+    const bgAudio = document.getElementById("bgAudio");
+    const toggleMusic = document.getElementById("toggleMusic");
+    const musicInput = document.getElementById("musicInput");
+    const trackName = document.getElementById("trackName");
+    toggleMusic.addEventListener("click", async () => {
+      if (bgAudio.paused) {
+        try { await bgAudio.play(); toggleMusic.textContent = "Pause Music"; }
+        catch { trackName.textContent = "Choose Audio to play"; }
+      } else { bgAudio.pause(); toggleMusic.textContent = "Play Music"; }
+    });
+    musicInput.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      bgAudio.src = URL.createObjectURL(file);
+      trackName.textContent = `Playing: ${file.name}`;
+      bgAudio.play().catch(() => {});
+      toggleMusic.textContent = "Pause Music";
+    });
+
+    const mediaGrid = document.getElementById("mediaGrid");
+    for (let i = 1; i <= 10; i++) {
+      const slot = document.createElement("div");
+      slot.className = "media-slot";
+      slot.innerHTML = `
+        <div class="media-preview" id="preview-${i}">
+          <div class="slot-placeholder"><strong>Memory #${String(i).padStart(2,"0")}</strong>Photo or video slot</div>
+        </div>
+        <div class="slot-footer">
+          <span class="slot-label">Slot ${String(i).padStart(2,"0")}</span>
+          <label class="upload-mini">Add File<input type="file" accept="image/*,video/*" data-slot="${i}"></label>
+        </div>`;
+      mediaGrid.appendChild(slot);
+    }
+    mediaGrid.addEventListener("change", e => {
+      const input = e.target.closest('input[type="file"]');
+      if (!input?.files?.[0]) return;
+      const file = input.files[0];
+      const url = URL.createObjectURL(file);
+      const preview = document.getElementById(`preview-${input.dataset.slot}`);
+      const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
+      media.src = url;
+      if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; }
+      else media.alt = "Birthday memory";
+      preview.replaceChildren(media);
+    });
+
+    const stargirlInput = document.getElementById("stargirlInput");
+    const stargirlFrame = document.getElementById("stargirlFrame");
+    stargirlInput.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
+      media.src = url;
+      if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; }
+      else media.alt = "My stargirl";
+      const label = document.createElement("label");
+      label.className = "upload-mini";
+      label.style.marginTop = "12px";
+      label.textContent = "Replace Media";
+      const replacement = document.createElement("input");
+      replacement.type = "file";
+      replacement.accept = "image/*,video/*";
+      label.appendChild(replacement);
+      stargirlFrame.replaceChildren(media, label);
+      replacement.addEventListener("change", ev => {
+        stargirlInput.files = ev.target.files;
+        stargirlInput.dispatchEvent(new Event("change"));
+      });
+    });
+  </script>
+</body>
+</html>
