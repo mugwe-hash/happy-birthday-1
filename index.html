@@ -211,7 +211,7 @@ I constantly think of ways to make you happy and give you beautiful experiences.
       <div class="section-header"><h2 class="section-title">Finale</h2><span class="section-badge">Make a Wish</span></div>
       <div class="stargirl-card">
         <div class="stargirl-frame" id="stargirlFrame">
-          <span>My Stargirl</span>
+          <img src="./assets/memories/stargirl.jpeg" alt="My stargirl">
           <label class="upload-mini" style="margin-top:14px">Add Media<input type="file" id="stargirlInput" accept="image/*,video/*"></label>
         </div>
         <div>
@@ -257,6 +257,17 @@ I constantly think of ways to make you happy and give you beautiful experiences.
     });
 
     const mediaGrid = document.getElementById("mediaGrid");
+    const memoryAssets = {
+      1: "./assets/memories/memory-01.jpeg",
+      2: "./assets/memories/memory-02.mp4",
+      3: "./assets/memories/memory-03.jpeg",
+      4: "./assets/memories/memory-04.jpeg",
+      5: "./assets/memories/memory-05.jpeg",
+      6: "./assets/memories/memory-06.mp4",
+      7: "./assets/memories/memory-07.mp4",
+      9: "./assets/memories/memory-09.jpeg",
+      10: "./assets/memories/memory-10.jpeg"
+    };
     for (let i = 1; i <= 10; i++) {
       const slot = document.createElement("div");
       slot.className = "media-slot";
@@ -269,6 +280,20 @@ I constantly think of ways to make you happy and give you beautiful experiences.
           <label class="upload-mini">Add File<input type="file" accept="image/*,video/*" data-slot="${i}"></label>
         </div>`;
       mediaGrid.appendChild(slot);
+      const source = memoryAssets[i];
+      if (source) {
+        const media = document.createElement(source.endsWith(".mp4") ? "video" : "img");
+        media.src = source;
+        if (media.tagName === "VIDEO") {
+          media.controls = true;
+          media.playsInline = true;
+          media.preload = "metadata";
+        } else {
+          media.alt = `Birthday memory ${String(i).padStart(2, "0")}`;
+          media.loading = "lazy";
+        }
+        slot.querySelector(".media-preview").replaceChildren(media);
+      }
     }
     mediaGrid.addEventListener("change", e => {
       const input = e.target.closest('input[type="file"]');
