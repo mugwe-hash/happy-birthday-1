@@ -43,14 +43,12 @@
       box-shadow: 0 10px 28px rgba(136,48,91,.10);
     }
     .music-meta { font-weight: 700; color: var(--raspberry); }
-    .btn, .upload-mini {
+    .btn {
       border: 0; border-radius: 999px; cursor: pointer; font: inherit;
       font-size: .82rem; font-weight: 800; padding: 9px 14px;
       background: linear-gradient(135deg, var(--raspberry), #EA7A58); color: white;
       box-shadow: 0 6px 16px rgba(200,62,123,.18);
     }
-    .upload-mini { display: inline-block; background: var(--yellow); color: var(--ink); }
-    input[type="file"] { display: none; }
     .hero {
       text-align: center; padding: 44px 24px; margin-bottom: 42px;
       border: 2px solid rgba(255,133,189,.55); border-radius: 32px;
@@ -133,10 +131,7 @@
   <main class="container">
     <div class="music-bar">
       <span class="music-meta" id="trackName">🎵 Aqyila - Bloom (Lyrics)</span>
-      <div>
-        <button class="btn" id="toggleMusic" type="button">Play Music</button>
-        <label class="upload-mini">Choose Audio<input type="file" id="musicInput" accept="audio/*"></label>
-      </div>
+      <button class="btn" id="toggleMusic" type="button">Play Music</button>
       <audio id="bgAudio" loop preload="metadata"><source src="./assets/audio/bloom.mp3" type="audio/mpeg"></audio>
     </div>
 
@@ -212,7 +207,6 @@ I constantly think of ways to make you happy and give you beautiful experiences.
       <div class="stargirl-card">
         <div class="stargirl-frame" id="stargirlFrame">
           <img src="./assets/memories/stargirl.jpeg" alt="My stargirl">
-          <label class="upload-mini" style="margin-top:14px">Add Media<input type="file" id="stargirlInput" accept="image/*,video/*"></label>
         </div>
         <div>
           <p class="stargirl-caption">my stargirl</p>
@@ -239,21 +233,15 @@ I constantly think of ways to make you happy and give you beautiful experiences.
 
     const bgAudio = document.getElementById("bgAudio");
     const toggleMusic = document.getElementById("toggleMusic");
-    const musicInput = document.getElementById("musicInput");
-    const trackName = document.getElementById("trackName");
     toggleMusic.addEventListener("click", async () => {
       if (bgAudio.paused) {
-        try { await bgAudio.play(); toggleMusic.textContent = "Pause Music"; }
-        catch { trackName.textContent = "Choose Audio to play"; }
+        try {
+          await bgAudio.play();
+          toggleMusic.textContent = "Pause Music";
+        } catch {
+          toggleMusic.textContent = "Music Unavailable";
+        }
       } else { bgAudio.pause(); toggleMusic.textContent = "Play Music"; }
-    });
-    musicInput.addEventListener("change", e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      bgAudio.src = URL.createObjectURL(file);
-      trackName.textContent = `Playing: ${file.name}`;
-      bgAudio.play().catch(() => {});
-      toggleMusic.textContent = "Pause Music";
     });
 
     const mediaGrid = document.getElementById("mediaGrid");
@@ -277,8 +265,7 @@ I constantly think of ways to make you happy and give you beautiful experiences.
           <div class="slot-placeholder"><strong>Memory #${String(i).padStart(2,"0")}</strong>Photo or video slot</div>
         </div>
         <div class="slot-footer">
-          <span class="slot-label">Slot ${String(i).padStart(2,"0")}</span>
-          <label class="upload-mini">Add File<input type="file" accept="image/*,video/*" data-slot="${i}"></label>
+          <span class="slot-label">Memory ${String(i).padStart(2,"0")}</span>
         </div>`;
       mediaGrid.appendChild(slot);
       const source = memoryAssets[i];
@@ -296,43 +283,6 @@ I constantly think of ways to make you happy and give you beautiful experiences.
         slot.querySelector(".media-preview").replaceChildren(media);
       }
     }
-    mediaGrid.addEventListener("change", e => {
-      const input = e.target.closest('input[type="file"]');
-      if (!input?.files?.[0]) return;
-      const file = input.files[0];
-      const url = URL.createObjectURL(file);
-      const preview = document.getElementById(`preview-${input.dataset.slot}`);
-      const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
-      media.src = url;
-      if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; }
-      else media.alt = "Birthday memory";
-      preview.replaceChildren(media);
-    });
-
-    const stargirlInput = document.getElementById("stargirlInput");
-    const stargirlFrame = document.getElementById("stargirlFrame");
-    stargirlInput.addEventListener("change", e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
-      media.src = url;
-      if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; }
-      else media.alt = "My stargirl";
-      const label = document.createElement("label");
-      label.className = "upload-mini";
-      label.style.marginTop = "12px";
-      label.textContent = "Replace Media";
-      const replacement = document.createElement("input");
-      replacement.type = "file";
-      replacement.accept = "image/*,video/*";
-      label.appendChild(replacement);
-      stargirlFrame.replaceChildren(media, label);
-      replacement.addEventListener("change", ev => {
-        stargirlInput.files = ev.target.files;
-        stargirlInput.dispatchEvent(new Event("change"));
-      });
-    });
   </script>
 </body>
 </html>
